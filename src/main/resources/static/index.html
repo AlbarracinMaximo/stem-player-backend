@@ -2,32 +2,40 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Stem Player - Mixer</title>
-    <style>
-        body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; background-color: #222; color: white;}
-        input { padding: 10px; width: 300px; border-radius: 5px; border: none; }
-        button { padding: 10px 20px; cursor: pointer; border-radius: 5px; border: none; background-color: #1DB954; color: white; font-weight: bold;}
-    </style>
+
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<h1>🎛️ Stem Player Virtual</h1>
-<input type="text" id="linkInput" placeholder="Pegá el link de YouTube acá">
-<button onclick="enviarLink()">Separar Pistas</button>
+    <header>
+        <h1>Stem player Virtual</h1>
+        <p>🎵🎤</p>
+    </header>
+    
+    <main>
+        <section>
+            <form id="stemForm">
+                <label for="linkInput">Ingrese el link para musica:</label>
+                
+                <input type="url" id="linkInput" placeholder="http://youtube.com/...">
 
-<script>
-    function enviarLink() {
-        const link = document.getElementById("linkInput").value;
+                <button type="submit">Descargar y separar cancion</button>
+            </form>
+        </section>
+        
+        <section>
+            <p id="statusMessage"></p>
+        </section>
+        
+        <section>
+            <h2>Listado de canciones recientes</h2>
+    
+            <ul id="trackList"></ul>
+        </section>
+    </main>
 
-        // Enviamos el link a nuestro nuevo Endpoint POST
-        fetch('/api/stem/procesar', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },git init
-git add .
-            body: JSON.stringify({ url: link })
-        })
-        .then(response => response.text())
-        .then(data => alert("Respuesta del servidor: " + data));
-    }
-</script>
+    <script src="app.js" defer></script>
 </body>
 </html>
