@@ -8,16 +8,16 @@ form.addEventListener('submit', async(event) => {
 event.preventDefault();
 try{
      
-     const response = await fetch('/api/stem/procesar', 
+     const response = await fetch('/api/stems/process', 
           {method: 'POST',
           headers: {'Content-Type': 'application/json'},
           body: JSON.stringify({url: linkInput.value})});
 
           if(!response.ok) throw new Error('Request failed: ' + response.status);
           
-          const message = await response.text();
+          const data = await response.json();
           
-          statusMessage.textContent = message;
+          statusMessage.textContent = data.status + ':' + data.message;
      }
 catch(error)
 {

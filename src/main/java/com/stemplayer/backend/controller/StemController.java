@@ -1,21 +1,24 @@
 package com.stemplayer.backend.controller;
 
-import com.stemplayer.backend.model.StemRequest;
+import com.stemplayer.backend.dto.StemProcessRequest;
+import com.stemplayer.backend.dto.StemProcessResponse;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.http.ResponseEntity;
+import jakarta.validation.Valid;
 
 @RestController
-@RequestMapping("/api/stem")
+@RequestMapping("/api/stems")
 public class StemController {
-    @GetMapping("/ping")
-    public String ping() {
-        return "El servidor está funcionando";
 
+    @GetMapping("/health")
+    public String health() {
+        return "Server is running";
     }
 
-    @PostMapping("/procesar")
-    public String procesarLink(@RequestBody StemRequest request) {
-        System.out.println("Recibiendo link desde el celular: " + request.getUrl());
+    @PostMapping("/process")
+    public ResponseEntity<StemProcessResponse> processLink(@Valid @RequestBody StemProcessRequest request) {
+        System.out.println("Receive URL from cellphone: " + request.url());
 
-        return "El servidor está procesando el link: " + request.getUrl();
+        return ResponseEntity.accepted().body(new StemProcessResponse ("ACCEPTED", "PROCESSING TRACK", request.url()));
     }
 }
